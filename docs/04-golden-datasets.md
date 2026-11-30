@@ -42,7 +42,7 @@ Start small and representative. Fifty to a few hundred well-chosen cases beat th
 
 ## Next
 
-[LLM-as-a-judge](03-llm-as-a-judge.md) for grading open-ended answers.
+[LLM-as-a-judge](07-llm-as-a-judge.md) for grading open-ended answers.
 
 ---
 Part of the [AI Evals Handbook](../README.md) by [Ajas Bakran](https://github.com/DTiapan).

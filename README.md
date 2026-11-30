@@ -6,36 +6,43 @@ Written by [Ajas Bakran](https://github.com/DTiapan), an AI engineer working on 
 
 > **Build → Evaluate → Break → Learn → Document**
 
-## Start here
+## Chapters
 
-| Chapter | Question it answers | Status |
-|---|---|---|
-| [1. What is LLM evaluation?](docs/01-what-is-llm-evaluation.md) | What does evaluating an LLM system involve? | Written |
-| [2. Golden datasets](docs/02-golden-datasets.md) | How do I build one? | Written |
-| [3. LLM-as-a-judge](docs/03-llm-as-a-judge.md) | When can I trust a model as grader, and when not? | Written |
-| [4. Agent evaluation](docs/04-agent-evaluation.md) | How do I evaluate what an agent did? | Written |
-| [5. Error analysis](docs/05-error-analysis.md) | How do I find out why it fails? | Written |
-| [6. RAG evaluation](docs/06-rag-evaluation.md) | How do I measure retrieval and grounding? | Written |
-| [7. CI eval gates](docs/07-ci-eval-gates.md) | How do I stop regressions shipping? | Written |
-| [FAQ](docs/faq.md) | Short answers to common questions | Written |
+The outline has 16 chapters in workflow order. Seven are written. The rest are listed so you know what is coming, and they are marked **Planned** until they exist.
 
-## Planned
+| # | Chapter | Question it answers | Status |
+|---|---|---|---|
+| 1 | [What is LLM evaluation?](docs/01-what-is-llm-evaluation.md) | What does evaluating an LLM system involve? | Written |
+| 2 | Vocabulary and the anatomy of an eval | What are tasks, trials, graders and suites? | Planned |
+| 3 | [Error analysis](docs/03-error-analysis.md) | How do I find out why it fails? | Written |
+| 4 | [Golden datasets](docs/04-golden-datasets.md) | How do I build one? | Written |
+| 5 | Graders: code, model and human | Which grader fits which check? | Planned |
+| 6 | Classic metrics and when they fail | When do exact match and similarity scores mislead? | Planned |
+| 7 | [LLM-as-a-judge](docs/07-llm-as-a-judge.md) | When can I trust a model as grader, and when not? | Written |
+| 8 | Human annotation and agreement | How do I label data and measure agreement? | Planned |
+| 9 | Statistics for evals | How do I know a score difference is real? | Planned |
+| 10 | [RAG evaluation](docs/10-rag-evaluation.md) | How do I measure retrieval and grounding? | Written |
+| 11 | [Agent evaluation](docs/11-agent-evaluation.md) | How do I evaluate what an agent did? | Written |
+| 12 | [CI eval gates](docs/12-ci-eval-gates.md) | How do I stop regressions shipping? | Written |
+| 13 | Production: tracing, online evals and drift | How do I evaluate a live system? | Planned |
+| 14 | Safety and adversarial evaluation | How do I test for injection and misuse? | Planned |
+| 15 | Benchmarks and their limits | When can I trust a public benchmark? | Planned |
+| 16 | Eval operations, cost and governance | Who owns evals and what do they cost? | Planned |
 
-These topics are not written yet. They are listed so you know what is coming, not as existing content.
+Also available: the [FAQ](docs/faq.md). Planned appendix: tools comparison, glossary, worked case studies and interview preparation.
 
-- Trajectory and planning evaluation in depth
-- Safety evals, red teaming, prompt injection testing
-- Judge calibration with worked examples
-- Observability, tracing and production monitoring
-- Frameworks and benchmarks comparison
+## How the handbook stays honest
+
+- **Evidence over opinions.** Claims rest on experiments, benchmarks, implementation results or clearly identified external sources.
+- **Concepts before tools.** Tools change quickly, so tool statements will carry a "last verified" date and be treated as replaceable examples.
+- **Planned means not written.** A chapter is only marked Written once it exists in this repository.
 
 ## Principles
 
-1. **Evidence over opinions.** Claims should rest on experiments, benchmarks, implementation results or clearly identified external sources.
-2. **Evaluate the system, not just the final answer.** For agents, include trajectory, tool use, safety and operational behaviour.
-3. **Failure analysis is first-class.** A useful evaluation explains *why* a system failed, not only a score.
-4. **Reproducibility matters.** Document datasets, criteria and configuration so experiments can be repeated.
-5. **Production changes the problem.** Latency, cost, observability, regression risk and safety matter alongside model quality.
+1. **Evaluate the system, not just the final answer.** For agents, include trajectory, tool use, safety and operational behaviour.
+2. **Failure analysis is first-class.** A useful evaluation explains *why* a system failed, not only a score.
+3. **Reproducibility matters.** Document datasets, criteria and configuration so experiments can be repeated.
+4. **Production changes the problem.** Latency, cost, observability, regression risk and safety matter alongside model quality.
 
 ## Open-source projects that use these ideas
 

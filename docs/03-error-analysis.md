@@ -9,7 +9,7 @@
 3. **Group the notes** into a small set of failure categories (a failure taxonomy). Merge until each category is distinct and describes one root cause.
 4. **Label and count.** Label a sample of failures with the taxonomy and count each category.
 5. **Rank by impact.** Frequency multiplied by severity. Fix the top one.
-6. **Turn each fix into a test.** Every failure category should leave behind at least one regression case ([golden dataset](02-golden-datasets.md)).
+6. **Turn each fix into a test.** Every failure category should leave behind at least one regression case ([golden dataset](04-golden-datasets.md)).
 7. **Repeat** every release. The taxonomy changes as the product changes.
 
 ## An example taxonomy for a retrieval-backed assistant
