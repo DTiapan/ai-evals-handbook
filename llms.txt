@@ -6,6 +6,7 @@
 
 - [What is LLM evaluation?](docs/01-what-is-llm-evaluation.md): scope, offline vs online, evaluating the system rather than the answer
 - [Golden datasets](docs/04-golden-datasets.md): what a case contains, where cases come from, versioning
+- [Statistics for evals](docs/09-statistics-for-evals.md): error bars, paired comparison, McNemar, sample size, pass@k and pass^k
 - [LLM-as-a-judge](docs/07-llm-as-a-judge.md): rubric design, calibration, known biases and failures
 - [Agent evaluation](docs/11-agent-evaluation.md): task completion, tool use, trajectory, black-box testing
 - [Error analysis](docs/03-error-analysis.md): failure taxonomies and turning failures into tests
