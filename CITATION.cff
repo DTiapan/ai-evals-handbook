@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this handbook, please cite it as below."
+title: "AI Evals Handbook"
+abstract: "A practical handbook for evaluating AI agents and LLM systems: golden datasets, LLM-as-a-judge, agent and RAG evaluation, error analysis and CI eval gates."
+type: software
+authors:
+  - family-names: "Bakran"
+    given-names: "Ajas"
+    website: "https://github.com/DTiapan"
+repository-code: "https://github.com/DTiapan/ai-evals-handbook"
+url: "https://github.com/DTiapan/ai-evals-handbook"
+keywords:
+  - llm-evaluation
+  - ai-agents
+  - llm-as-a-judge
+  - rag-evaluation
+  - golden-dataset
+  - error-analysis
+date-released: "2026-11-30"
