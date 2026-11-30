@@ -1,112 +1,82 @@
 # How do you know an eval score difference is real?
 
-**Treat every eval score as an estimate with an error bar, and compare two systems on the same cases with a paired test.** A pass rate of 78% on 200 cases is a measurement of a sample, not a fact about the system. Without a standard error you cannot tell a real improvement from noise.
+**Don't trust small differences on small test sets. Run both systems on the same cases, look at which cases changed, and ask whether the change is bigger than luck.** You don't need advanced statistics for this. Three habits and one rule of thumb cover most situations.
 
-All numbers below are produced by [`examples/evalstats.py`](../examples/evalstats.py), which uses only the Python standard library.
+## The 60-second version
 
-## Why scores are noisy
+1. **Use the same cases for both systems.** Then compare case by case, not average against average.
+2. **Count the cases that flipped.** Cases that both systems pass or both fail tell you nothing about the difference.
+3. **Expect noise on small sets.** A rule of thumb is below.
 
-Two sources of noise sit in every eval:
+## Rule of thumb: how wide is the noise?
 
-1. **Which questions you picked.** Your cases are a sample from all the cases that could exist.
-2. **The model's own randomness.** Ask the same question twice and you may get different answers.
+For pass/fail scores, a 95% error bar is **at most about ±1 divided by the square root of the number of cases**.
 
-The formulas below follow Miller (2024), *Adding Error Bars to Evals*, which treats questions as draws from a larger population ([arXiv 2411.00640](https://arxiv.org/abs/2411.00640); [Anthropic's summary](https://www.anthropic.com/research/statistical-approach-to-model-evals)).
+| Cases | Error bar on a pass rate |
+|---|---|
+| 100 | up to ±10 points |
+| 400 | up to ±5 points |
+| 1,000 | up to ±3 points |
 
-## Report a standard error and a confidence interval
+So on 100 cases, 78% and 82% are indistinguishable. This is the single most useful fact in this chapter.
 
-For per-case scores `s_1 … s_n` with mean `s̄`:
+## A worked example in plain words
 
-- Standard error: `SE = sqrt( sample_variance / n )`
-- For pass/fail scores this is `SE = sqrt( s̄ (1 − s̄) / n )`
-- 95% confidence interval: `s̄ ± 1.96 × SE`
+System A passes 156 of 200 cases (78%). System B passes 140 (70%). Is A really better?
 
-Example: system A passes 156 of 200 cases. `s̄ = 0.78`, `SE = 0.029`, 95% interval **0.72 to 0.84**. Report the case count next to every score.
+Look only at the cases where they disagree. There are 44. In 30 of them A was right and B was wrong. In 14 it was the other way round.
 
-### Small samples and scores near 0% or 100%
+If the two systems were equally good, each disagreement would be a coin flip. A split this lopsided (30 against 14), in either direction, happens only about 2% of the time by luck (exact two-sided p = 0.023). So A is probably better. This is McNemar's exact test, and it is just that coin-flip logic.
 
-The simple interval collapses to zero width when every case passes, which falsely implies certainty. Use the **Wilson score interval** instead. With 20 passes out of 20, the Wilson 95% interval is **0.84 to 1.00**, not "1.00 exactly". With 0 failures in 50 cases, the upper bound on the true failure rate is about 7%. The Wilson interval is a standard, widely documented method ([overview](https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval)).
+Now compare the lazy way. Treating the two pass rates as separate numbers gives a gap of 8 points with an error bar of roughly ±9 points, which includes zero, so you would say "can't tell". Comparing on the same cases is sharper because both systems face the same hard and easy cases.
 
-## Compare two systems on the same cases (paired)
+## "20 out of 20" is not 100%
 
-Run both systems on **identical cases** and analyse the per-case differences, not two separate averages.
+If every case passes, the true rate could still be lower. With 20 of 20 passing, a reasonable 95% range is about **84% to 100%**. With 0 failures in 50 cases, the true failure rate could be up to roughly 7%. Say "no failures in 50 cases", not "it never fails". (The method is the Wilson interval, listed below.)
 
-Example, 200 cases. A passes 156 and B passes 140. They agree on 156 cases and disagree on 44: A is right where B is wrong on 30, and B is right where A is wrong on 14.
+## If it's non-deterministic, run it more than once
 
-| Method | Difference (A − B) | SE | 95% interval |
-|---|---|---|---|
-| Unpaired (two separate averages) | 0.080 | 0.044 | −0.006 to 0.166 |
-| **Paired** (per-case differences) | 0.080 | 0.033 | **0.016 to 0.144** |
+A system that passes a case once may fail it next time. Two simple measures:
 
-The unpaired interval includes zero, so it says "cannot tell". The paired interval excludes zero. Pairing removes the noise from question difficulty, because both systems face the same hard and easy cases. The gain depends on the two systems' scores being correlated across cases. Anthropic's post describes the paired approach as a free variance reduction.
+- **pass@k:** did at least one of k tries succeed? Fine when retries are acceptable.
+- **pass^k:** did all k tries succeed? Use this when users need consistency.
 
-### McNemar's exact test for pass/fail
+If each try succeeds 75% of the time, three tries in a row all succeed only 42% of the time (0.75 × 0.75 × 0.75). A system that "usually works" can still fail a consistency requirement ([Anthropic's agent-evals guide](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents); pass^k comes from [tau-bench](https://arxiv.org/abs/2406.12045)).
 
-For paired pass/fail results only the disagreements matter: `b` (A right, B wrong) and `c` (B right, A wrong). Under the null hypothesis of no difference, `b` follows a binomial distribution with probability 0.5 over `b + c` cases. With `b = 30` and `c = 14`, the exact two-sided p-value is **0.023**. The exact version is the traditional choice when `b + c` is small, under about 25 ([McNemar's test](https://en.wikipedia.org/wiki/McNemar%27s_test); [statsmodels](https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html)). It tests whether the systems differ, not by how much, so report the paired interval too.
+## Quick checklist
 
-## When your cases come in groups
+- [ ] Say how many cases you ran, next to every score.
+- [ ] Compare systems on the same cases and count the flips.
+- [ ] Don't call a gap smaller than the error bar a win.
+- [ ] If consistency matters, run important cases several times.
 
-If several cases share a source (questions about the same document, one question translated into many languages), they are not independent. Naive standard errors are then too small. Miller's clustered formula adds the within-group covariance, and the paper reports clustered standard errors that were over three times the naive ones on some reading-comprehension evals. Count clusters, not only cases, and use clustered errors when cases are related.
+## Going deeper (optional)
 
-## Reduce answer-randomness noise
+Everything above is enough to start. These are for when you need more rigour. Every number in this chapter comes from [`examples/evalstats.py`](../examples/evalstats.py), a short standard-library script.
 
-- **Resample.** Run each case `K` times and average per case. This shrinks the within-case variance by a factor of `K` but not the variance from case selection. Compute the standard error across the per-case means, not across all `K × n` runs.
-- **Use token probabilities** when the system exposes them and there is no chain of thought.
-- **Do not lower the temperature to look stable.** Miller shows this can move variance into the between-case term or add bias.
+| Topic | One line | Source |
+|---|---|---|
+| Standard error and 95% interval | For pass/fail: `SE = sqrt(p(1−p)/n)`, interval `p ± 1.96 × SE` | [Miller 2024](https://arxiv.org/abs/2411.00640) |
+| Wilson interval | Safer than the simple interval near 0% or 100% and at small n | [Overview](https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval) |
+| Paired difference | Analyse per-case differences; for this example the interval is 0.016 to 0.144 versus −0.006 to 0.166 unpaired | [Miller 2024](https://arxiv.org/abs/2411.00640) |
+| McNemar's exact test | Binomial test on the disagreements; traditional choice when they number under about 25 | [Overview](https://en.wikipedia.org/wiki/McNemar%27s_test) |
+| Clustered errors | If cases share a source, naive errors are too small; clustered errors can be over 3x larger on some evals | [Miller 2024](https://arxiv.org/abs/2411.00640) |
+| Sample-size planning | `n = (1.96 + 0.84)² × ω² / δ²`; Miller's example needs about 969 cases to detect a 3-point difference | [Miller 2024](https://arxiv.org/abs/2411.00640) |
+| Multiple comparisons | Testing many things finds false wins; Bonferroni tests each at α divided by the number of tests | [Overview](https://en.wikipedia.org/wiki/Bonferroni_correction) |
+| Bootstrap | Resample cases to get intervals for odd statistics; can be too narrow with few cases | [SciPy docs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html) |
 
-## Plan the sample size before you run
-
-Decide the smallest difference `δ` you care about, then size the eval:
-
-`n = (z_α/2 + z_β)² × ω² / δ²`
-
-where `ω²` is the variance of the paired per-case difference, `z_α/2 = 1.96` for a 5% two-sided test, and `z_β = 0.84` for 80% power. Miller's worked example, with `ω² = 1/9` and `δ = 0.03`, needs **about 969 cases**. When models also have within-case randomness, add `σ²/K` terms for each model; see the paper. Small evals can only detect large differences. Say so rather than reading noise as a result.
-
-## pass@k and pass^k for non-deterministic systems
-
-| Metric | Meaning | As `k` grows | Use when |
-|---|---|---|---|
-| pass@k | At least one of `k` attempts succeeds | Rises | One success is enough (retries are acceptable) |
-| pass^k | All `k` attempts succeed | Falls | Consistency matters (customer-facing agents) |
-
-If each attempt succeeds with probability `p`, then pass@k = `1 − (1−p)^k` and pass^k = `p^k`. Anthropic's example: at `p = 0.75` and `k = 3`, pass^3 is 0.42 ([Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)). The tau-bench paper introduced pass^k for agent reliability ([arXiv 2406.12045](https://arxiv.org/abs/2406.12045)).
-
-From `n` runs with `c` successes, these estimators follow from sampling `k` runs without replacement:
-
-- pass@k = `1 − C(n−c, k) / C(n, k)`
-- pass^k = `C(c, k) / C(n, k)`
-
-With `n = 5` and `c = 2`: pass@2 is 0.70 and pass^2 is 0.10, while both equal 0.40 at `k = 1`. The gap is the point. A system that "usually works" can still fail a consistency requirement. I derived and ran these two estimators here. I could not read the papers' equations directly, so check them against [Chen et al. 2021](https://arxiv.org/abs/2107.03374) and tau-bench before relying on them in a publication.
-
-## Many comparisons, many false alarms
-
-Compare 20 systems or 20 metrics and one will look significant by chance. The simplest guard is the Bonferroni correction: test each hypothesis at `α / m`, where `m` is the number of tests ([overview](https://en.wikipedia.org/wiki/Bonferroni_correction)). It is conservative. Decide the comparisons you care about before looking at results.
-
-## Bootstrap intervals
-
-For statistics with no simple formula, resample the cases with replacement many times and read the interval from the resampled results. SciPy's `scipy.stats.bootstrap` defaults to the BCa method with 9,999 resamples ([docs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html)). Bootstrap intervals have no general finite-sample guarantee and can be too narrow with few cases. Prefer the formulas above for simple means and differences.
-
-## Checklist
-
-1. Report the case count and a 95% interval beside every score.
-2. Compare systems on identical cases and report the paired difference.
-3. Use Wilson intervals near 0% or 100%.
-4. Account for clusters of related cases.
-5. Run important cases several times; report pass^k if consistency matters.
-6. Size the eval for the smallest difference you care about.
-7. Correct for multiple comparisons, or fix the comparisons in advance.
+The pass@k and pass^k estimators from `n` runs with `c` successes, derived here by sampling without replacement, are `1 − C(n−c,k)/C(n,k)` and `C(c,k)/C(n,k)`. I could not read the original papers' equations, so check them against [Chen et al. 2021](https://arxiv.org/abs/2107.03374) before citing.
 
 ## Common mistakes
 
-- Reporting "78% vs 70%" with no interval.
-- Comparing two averages when the systems ran on the same cases.
-- Treating translations or passages from one source as independent cases.
-- Calling a difference a win on an eval too small to detect it.
+- Reporting "78% vs 70%" with no case count or error bar.
+- Comparing two averages when both systems ran on the same cases.
+- Treating 20 translations of one question as 20 independent cases.
 - Lowering the temperature to make results look steadier.
 
 ## Sources and last verified
 
-Verified by reading on 2026-11-30: Miller (2024) HTML body and the Anthropic summary; Anthropic's agent-evals guide on pass@k and pass^k; the McNemar, Wilson, bootstrap and Bonferroni references linked above. Not read directly: the PDFs of Chen et al. (2021) and tau-bench, and the paper's appendices.
+Read directly on 2026-11-30: Miller (2024), HTML body; Anthropic's statistics post and agent-evals guide; the McNemar, Wilson, bootstrap and Bonferroni references. Not read directly: the Chen et al. and tau-bench PDFs, and the paper's appendices.
 
 ---
 Part of the [AI Evals Handbook](../README.md) by [Ajas Bakran](https://github.com/DTiapan).
