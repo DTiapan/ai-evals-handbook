@@ -9,7 +9,7 @@
 | Task completion | Did the user's goal get achieved? | Final state matches the expected state |
 | Tool use | Right tool, right arguments, right order? | Compare the recorded tool calls against the expected calls |
 | Trajectory | Was the path efficient and safe? | Step count, loops, forbidden actions |
-| Answer quality | Is the final message correct and well-formed? | Rules first, then a judge ([LLM-as-a-judge](03-llm-as-a-judge.md)) |
+| Answer quality | Is the final message correct and well-formed? | Rules first, then a judge ([LLM-as-a-judge](07-llm-as-a-judge.md)) |
 
 ## Failures that matter in production
 
@@ -34,11 +34,11 @@ If a test cannot prove a requirement from observable evidence, the honest result
 ## A minimal agent eval loop
 
 1. Write requirements that can be tested.
-2. Build cases for each ([golden dataset](02-golden-datasets.md)), including failure and adversarial cases.
+2. Build cases for each ([golden dataset](04-golden-datasets.md)), including failure and adversarial cases.
 3. Run the agent against an environment you can reset.
 4. Record responses, tool calls and resulting state.
 5. Grade with code where possible, with a calibrated judge where not.
-6. Review failures ([error analysis](05-error-analysis.md)) and add regression cases.
+6. Review failures ([error analysis](03-error-analysis.md)) and add regression cases.
 
 ## Common mistakes
 

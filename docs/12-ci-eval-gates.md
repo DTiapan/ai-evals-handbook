@@ -9,7 +9,7 @@
 | Pass rate on critical cases | 100% of safety and compliance cases pass |
 | Overall pass rate | No lower than the current release minus an agreed margin |
 | Regression | No case that passed in the last release now fails |
-| Retrieval quality | Recall@k at or above the agreed floor ([RAG evaluation](06-rag-evaluation.md)) |
+| Retrieval quality | Recall@k at or above the agreed floor ([RAG evaluation](10-rag-evaluation.md)) |
 | Latency and cost | p95 latency and cost per task within budget |
 
 Critical cases get a hard floor. Everything else can use a margin so normal variation does not block every build.
@@ -34,11 +34,11 @@ Model outputs vary between runs. Options, from cheapest to strongest:
 - **Freeze the dataset version** used for a release decision.
 - **Make failures readable.** The gate output should list failing cases and the requirement each one covers.
 - **Review the gate itself** when the product changes. A gate that never fails is probably not testing enough.
-- **Count unverifiable results** as a coverage gap, not a pass ([Agent evaluation](04-agent-evaluation.md)).
+- **Count unverifiable results** as a coverage gap, not a pass ([Agent evaluation](11-agent-evaluation.md)).
 
 ## After release
 
-Gates catch known failure types. Monitoring and [error analysis](05-error-analysis.md) of production traffic find the new ones, and each becomes a case in the next release's suite.
+Gates catch known failure types. Monitoring and [error analysis](03-error-analysis.md) of production traffic find the new ones, and each becomes a case in the next release's suite.
 
 ---
 Part of the [AI Evals Handbook](../README.md) by [Ajas Bakran](https://github.com/DTiapan).

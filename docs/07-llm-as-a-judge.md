@@ -38,7 +38,7 @@ For high-stakes decisions, route low-confidence or disputed cases to a human rev
 
 ## Next
 
-[Agent evaluation](04-agent-evaluation.md).
+[Agent evaluation](11-agent-evaluation.md).
 
 ---
 Part of the [AI Evals Handbook](../README.md) by [Ajas Bakran](https://github.com/DTiapan).

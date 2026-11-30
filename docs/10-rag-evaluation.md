@@ -24,7 +24,7 @@ Public benchmarks such as BEIR (Thakur et al., 2021) give a common baseline for 
 | Citation validity | Do the citations point to passages that support the claim? |
 | Abstention | Does the system say "I don't know" when the context lacks the answer? |
 
-Citation validity and many format checks can be done with code. Faithfulness and relevance usually need a calibrated judge ([LLM-as-a-judge](03-llm-as-a-judge.md)).
+Citation validity and many format checks can be done with code. Faithfulness and relevance usually need a calibrated judge ([LLM-as-a-judge](07-llm-as-a-judge.md)).
 
 ## Why hybrid retrieval is worth testing
 
@@ -37,7 +37,7 @@ Dense (embedding) search finds passages by meaning. Lexical search such as BM25 
 3. Measure generation given perfect context, to isolate model behaviour.
 4. Measure the full pipeline end to end.
 5. Add cases where the answer is not in the corpus, to test abstention.
-6. Put thresholds in CI ([CI eval gates](07-ci-eval-gates.md)).
+6. Put thresholds in CI ([CI eval gates](12-ci-eval-gates.md)).
 
 ## Common mistakes
 

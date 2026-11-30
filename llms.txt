@@ -5,12 +5,12 @@
 ## Chapters
 
 - [What is LLM evaluation?](docs/01-what-is-llm-evaluation.md): scope, offline vs online, evaluating the system rather than the answer
-- [Golden datasets](docs/02-golden-datasets.md): what a case contains, where cases come from, versioning
-- [LLM-as-a-judge](docs/03-llm-as-a-judge.md): rubric design, calibration, known biases and failures
-- [Agent evaluation](docs/04-agent-evaluation.md): task completion, tool use, trajectory, black-box testing
-- [Error analysis](docs/05-error-analysis.md): failure taxonomies and turning failures into tests
-- [RAG evaluation](docs/06-rag-evaluation.md): retrieval metrics, groundedness, citations
-- [CI eval gates](docs/07-ci-eval-gates.md): thresholds, non-determinism, release gating
+- [Golden datasets](docs/04-golden-datasets.md): what a case contains, where cases come from, versioning
+- [LLM-as-a-judge](docs/07-llm-as-a-judge.md): rubric design, calibration, known biases and failures
+- [Agent evaluation](docs/11-agent-evaluation.md): task completion, tool use, trajectory, black-box testing
+- [Error analysis](docs/03-error-analysis.md): failure taxonomies and turning failures into tests
+- [RAG evaluation](docs/10-rag-evaluation.md): retrieval metrics, groundedness, citations
+- [CI eval gates](docs/12-ci-eval-gates.md): thresholds, non-determinism, release gating
 - [FAQ](docs/faq.md): short answers to common evaluation questions
 
 ## Author
