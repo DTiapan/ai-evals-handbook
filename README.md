@@ -8,7 +8,7 @@ Written by [Ajas Bakran](https://github.com/DTiapan), an AI engineer working on 
 
 ## Chapters
 
-The outline has 16 chapters in workflow order. Seven are written. The rest are listed so you know what is coming, and they are marked **Planned** until they exist.
+The outline has 16 chapters in workflow order. Eight are written. The rest are listed so you know what is coming, and they are marked **Planned** until they exist.
 
 | # | Chapter | Question it answers | Status |
 |---|---|---|---|
@@ -20,7 +20,7 @@ The outline has 16 chapters in workflow order. Seven are written. The rest are l
 | 6 | Classic metrics and when they fail | When do exact match and similarity scores mislead? | Planned |
 | 7 | [LLM-as-a-judge](docs/07-llm-as-a-judge.md) | When can I trust a model as grader, and when not? | Written |
 | 8 | Human annotation and agreement | How do I label data and measure agreement? | Planned |
-| 9 | Statistics for evals | How do I know a score difference is real? | Planned |
+| 9 | [Statistics for evals](docs/09-statistics-for-evals.md) | How do I know a score difference is real? | Written |
 | 10 | [RAG evaluation](docs/10-rag-evaluation.md) | How do I measure retrieval and grounding? | Written |
 | 11 | [Agent evaluation](docs/11-agent-evaluation.md) | How do I evaluate what an agent did? | Written |
 | 12 | [CI eval gates](docs/12-ci-eval-gates.md) | How do I stop regressions shipping? | Written |
@@ -29,7 +29,7 @@ The outline has 16 chapters in workflow order. Seven are written. The rest are l
 | 15 | Benchmarks and their limits | When can I trust a public benchmark? | Planned |
 | 16 | Eval operations, cost and governance | Who owns evals and what do they cost? | Planned |
 
-Also available: the [FAQ](docs/faq.md). Planned appendix: tools comparison, glossary, worked case studies and interview preparation.
+Also available: the [FAQ](docs/faq.md) and runnable [examples](examples/evalstats.py). Planned appendix: tools comparison, glossary, worked case studies and interview preparation.
 
 ## How the handbook stays honest
 

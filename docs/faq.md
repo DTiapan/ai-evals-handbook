@@ -29,6 +29,12 @@ Testing an agent through its public interface and judging only observable behavi
 ## What does "unverifiable" mean in an eval result?
 The test could not prove the requirement from observable evidence. It is reported separately from pass and fail so unchecked claims are not counted as passes. [Chapter 11](11-agent-evaluation.md)
 
+## How do I know if one system is really better than another?
+Run both on the same cases and analyse the per-case differences with a standard error or McNemar's exact test. A paired comparison is tighter than comparing two averages. [Chapter 9](09-statistics-for-evals.md)
+
+## What is the difference between pass@k and pass^k?
+pass@k is the chance that at least one of k attempts succeeds, and it rises with k. pass^k is the chance that all k attempts succeed, and it falls with k. Use pass^k when consistency matters. [Chapter 9](09-statistics-for-evals.md)
+
 ## What is error analysis?
 Reading real failures, grouping them into named categories, counting them, and fixing the largest first. [Chapter 3](03-error-analysis.md)
 
